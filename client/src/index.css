@@ -1,0 +1,308 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   RawInk — design tokens
+   Dark, matte, editorial. One accent (red ink), used with restraint.
+   Every page in the app draws from these variables — change a value here
+   and it propagates everywhere that isn't a bespoke per-page treatment.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Surface scale — charcoal/matte black, not blue-black ───────────────── */
+  --bg-base:     #0b0b0c;   /* page background */
+  --bg-surface:  #141416;   /* cards, panels, the sidebar */
+  --bg-elevated: #1a1a1d;   /* modals, popovers, anything "above" a surface */
+  --bg-hover:    #1f1f22;
+  --bg-active:   #26262a;
+  --bg-input:    #101011;   /* inputs sit slightly recessed */
+
+  /* Glass — translucent variants of the same surfaces, for navbar/cards/modals.
+     Always paired with --blur-* via backdrop-filter, never used alone. */
+  --glass-surface:  rgba(20, 20, 22, 0.72);
+  --glass-elevated: rgba(23, 23, 26, 0.80);
+  --glass-sheen:    rgba(255, 255, 255, 0.025); /* faint top-light wash, not a shine */
+  --blur-sm: blur(10px);
+  --blur-md: blur(18px);
+  --blur-lg: blur(28px);
+
+  /* ── Accent — the brand red. Do not change. ─────────────────────────────── */
+  --accent:        #e63946;
+  --accent-dk:     #c1121f;
+  --accent-lt:     #f0555f;
+  --accent-grad:   linear-gradient(135deg, #ec4d57 0%, #c1121f 100%);
+  --accent-glow:   rgba(230, 57, 70, 0.25);   /* focus rings only — not a visual glow effect */
+  --accent-muted:  rgba(230, 57, 70, 0.15);
+  --accent-shadow: 0 6px 20px rgba(230, 57, 70, 0.28), 0 2px 6px rgba(230, 57, 70, 0.18);
+
+  /* ── Text ────────────────────────────────────────────────────────────────── */
+  --text-primary:   #f3f2f0;
+  --text-secondary: #a9a9ae;
+  --text-muted:     #717176;
+  --text-link:      #4d9fff;
+
+  /* ── Borders — layered opacities, thin throughout ───────────────────────── */
+  --border-subtle: 1px solid rgba(255, 255, 255, 0.045);
+  --border:        1px solid rgba(255, 255, 255, 0.08);
+  --border-strong: 1px solid rgba(255, 255, 255, 0.16);
+  --border-accent: 1px solid var(--accent);
+
+  /* ── Typography ──────────────────────────────────────────────────────────── */
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-title:   var(--font-display); /* kept for backward compatibility with older components */
+  --font-mono:    'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+
+  /* ── Shape — soft, a touch more generous than a typical dashboard ───────── */
+  --radius-sm: 8px;
+  --radius:    12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* ── Shadows — layered (tight + diffuse), no glows ──────────────────────── */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.5), 0 1px 1px rgba(0,0,0,0.3);
+  --shadow:    0 8px 24px rgba(0,0,0,0.38), 0 2px 8px rgba(0,0,0,0.28);
+  --shadow-lg: 0 20px 48px rgba(0,0,0,0.48), 0 6px 16px rgba(0,0,0,0.32);
+  --shadow-xl: 0 32px 80px rgba(0,0,0,0.55), 0 10px 28px rgba(0,0,0,0.35);
+
+  /* ── Motion ──────────────────────────────────────────────────────────────── */
+  --ease:      cubic-bezier(0.16, 1, 0.3, 1);   /* smooth premium deceleration — reveals, entrances */
+  --ease-out:  cubic-bezier(0.4, 0, 0.2, 1);     /* snappier — hover/press states */
+  --fast: 0.15s;
+  --med:  0.3s;
+  --slow: 0.6s;
+
+  /* ── Layout ──────────────────────────────────────────────────────────────── */
+  --nav-h: 52px;
+  --sidebar-w: 232px;
+  --mobile-bar-h: 56px;
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  font-family: var(--font-body);
+  background:  var(--bg-base);
+  color:       var(--text-primary);
+  line-height: 1.6;
+  min-height:  100vh;
+  overflow-x:  hidden;
+  /* faint ambient depth — not a decoration you consciously notice */
+  background-image:
+    radial-gradient(ellipse 1200px 800px at 15% -10%, rgba(230,57,70,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 900px 700px at 100% 10%, rgba(255,255,255,0.02) 0%, transparent 55%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+h1, h2, h3, h4 {
+  font-family:    var(--font-display);
+  font-weight:    700;
+  line-height:    1.1;
+  letter-spacing: -0.01em;
+  color:          var(--text-primary);
+}
+
+a { color: inherit; text-decoration: none; transition: color var(--fast) var(--ease-out); }
+a:hover { color: var(--accent); }
+button { font-family: var(--font-body); cursor: pointer; border: none; }
+img    { display: block; max-width: 100%; }
+
+/* ── Focus visibility (keyboard nav) ────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+button:focus-visible, a:focus-visible { outline-offset: 3px; }
+
+/* ── Shared motion ───────────────────────────────────────────────────────── */
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes riseIn  { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes slideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+
+/* Scroll-reveal — paired with the <Reveal> wrapper component, which toggles
+   .is-visible via IntersectionObserver once an element enters the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar         { width: 9px; height: 9px; }
+::-webkit-scrollbar-track   { background: transparent; }
+::-webkit-scrollbar-thumb   { background: var(--bg-active); border-radius: 999px; border: 2px solid var(--bg-base); background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); background-clip: padding-box; }
+
+/* ── Accessibility ───────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+/* Premium/tactile: soft shadow, slight lift on hover, gentle press. No glow. */
+.btn {
+  display:       inline-flex;
+  align-items:   center;
+  gap:           7px;
+  padding:       10px 22px;
+  font-family:   var(--font-body);
+  font-size:     14px;
+  font-weight:   600;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius);
+  transition:    transform var(--fast) var(--ease-out), box-shadow var(--med) var(--ease-out),
+                 background var(--fast) var(--ease-out), border-color var(--fast) var(--ease-out),
+                 color var(--fast) var(--ease-out);
+  white-space:   nowrap;
+  line-height:   1;
+}
+.btn:active { transform: translateY(0) scale(0.97); }
+
+.btn.accent {
+  background: var(--accent-grad);
+  color:      #fff;
+  border:     1px solid rgba(255,255,255,0.08);
+  box-shadow: var(--accent-shadow);
+}
+.btn.accent:hover {
+  transform:  translateY(-2px);
+  box-shadow: 0 10px 28px rgba(230,57,70,0.34), 0 3px 10px rgba(230,57,70,0.2);
+}
+
+.btn.ghost {
+  background: rgba(255,255,255,0.03);
+  color:      var(--text-secondary);
+  border:     var(--border);
+  backdrop-filter: var(--blur-sm);
+}
+.btn.ghost:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: rgba(255,255,255,0.18);
+  transform: translateY(-1px);
+}
+
+.btn.danger {
+  background: rgba(237, 66, 69, 0.13);
+  color:      #f0585b;
+  border:     1px solid rgba(237, 66, 69, 0.28);
+}
+.btn.danger:hover { background: rgba(237, 66, 69, 0.22); transform: translateY(-1px); }
+
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+/* ── Forms ───────────────────────────────────────────────────────────────── */
+.form-group {
+  display:        flex;
+  flex-direction: column;
+  gap:            7px;
+  margin-bottom:  18px;
+}
+
+.form-group label {
+  font-size:      11px;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color:          var(--text-secondary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:         100%;
+  padding:       11px 14px;
+  background:    var(--bg-input);
+  border:        1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius);
+  color:         var(--text-primary);
+  font-family:   var(--font-body);
+  font-size:     14px;
+  transition:    border-color var(--fast) var(--ease-out), box-shadow var(--fast) var(--ease-out), background var(--fast) var(--ease-out);
+  outline:       none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  background:   var(--bg-base);
+  box-shadow:   0 0 0 4px var(--accent-glow);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--text-muted); }
+
+/* ── Card ────────────────────────────────────────────────────────────────── */
+/* Base card recipe reused (with local variations) across grids, list rows,
+   and panels throughout the app — soft depth, gentle hover lift. */
+.card {
+  background:    var(--bg-surface);
+  border:        var(--border);
+  border-radius: var(--radius-lg);
+  overflow:      hidden;
+  transition:    transform var(--med) var(--ease), box-shadow var(--med) var(--ease), border-color var(--med) var(--ease-out);
+}
+
+/* ── Glass surface — navbar / modals / cards, used where the brief calls for
+   translucency. Apply alongside a --glass-* background. ───────────────────── */
+.glass {
+  background: var(--glass-surface);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: var(--border);
+}
+
+/* ── Alert banners ───────────────────────────────────────────────────────── */
+.alert-error {
+  padding:       11px 15px;
+  background:    rgba(237, 66, 69, 0.1);
+  border:        1px solid rgba(237, 66, 69, 0.28);
+  border-radius: var(--radius);
+  color:         #f0585b;
+  font-size:     14px;
+}
+
+.alert-success {
+  padding:       11px 15px;
+  background:    rgba(87, 242, 135, 0.1);
+  border:        1px solid rgba(87, 242, 135, 0.28);
+  border-radius: var(--radius);
+  color:         #57f287;
+  font-size:     14px;
+}
+
+/* ── Role badges ─────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.badge.creator    { background: rgba(62, 207, 142, 0.16);  color: #3ecf8e; }
+.badge.moderator  { background: rgba(88, 101, 242, 0.18);  color: #8ea1ff; }
+.badge.admin      { background: rgba(250, 166, 26, 0.18);  color: #faa61a; }
+.badge.superadmin { background: rgba(237, 66, 69, 0.18);   color: #f0585b; }
+
+/* On mobile the sidebar slides in on top; content gets a top offset instead */
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+  main, .chatMain { padding-top: var(--mobile-bar-h) !important; }
+}
+
+/* ── Page transition ─────────────────────────────────────────────────────── */
+.pageIn { animation: pageIn .35s var(--ease) both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pageIn { animation: none; } *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }

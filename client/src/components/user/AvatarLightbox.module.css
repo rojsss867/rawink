@@ -1,0 +1,72 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.18s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.8;
+  display: flex;
+  padding: 6px;
+  border-radius: 50%;
+  transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+.closeBtn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+  transform: rotate(90deg);
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: popIn 0.22s cubic-bezier(0.2, 0.8, 0.3, 1.3);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+.img {
+  width: min(420px, 80vw);
+  height: min(420px, 80vw);
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--accent, #e5484d);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.04), 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.caption {
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+}
+
+/* Only meaningfully usable on wide screens — Instagram-style. On narrow
+   viewports we shrink the frame so it still fits, but the feature is most
+   at home on desktop. */
+@media (max-width: 480px) {
+  .img { width: 78vw; height: 78vw; }
+}

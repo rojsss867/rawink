@@ -1,0 +1,184 @@
+.nav {
+  position:      sticky;
+  top:           0;
+  z-index:       100;
+  height:        var(--nav-h);
+  background:    var(--bg-surface);
+  border-bottom: var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.inner {
+  max-width:   1280px;
+  margin:      0 auto;
+  padding:     0 20px;
+  height:      100%;
+  display:     flex;
+  align-items: center;
+  gap:         20px;
+}
+
+.logo {
+  font-family:  var(--font-title);
+  font-size:    26px;
+  letter-spacing: 1px;
+  color:        var(--text-primary);
+  flex-shrink:  0;
+}
+.logo em { color: var(--accent); font-style: normal; }
+
+.links {
+  display:     flex;
+  align-items: center;
+  gap:         2px;
+  flex:        1;
+}
+
+.link {
+  display:       flex;
+  align-items:   center;
+  gap:           5px;
+  padding:       6px 12px;
+  border-radius: var(--radius-sm);
+  font-size:     14px;
+  font-weight:   500;
+  color:         var(--text-secondary);
+  transition:    all 0.15s;
+  white-space:   nowrap;
+}
+.link:hover  { background: var(--bg-hover);   color: var(--text-primary); }
+.link.active { background: var(--bg-active);  color: var(--text-primary); }
+
+.auth {
+  display:     flex;
+  align-items: center;
+  gap:         10px;
+  margin-left: auto;
+}
+
+.userMenu {
+  display:     flex;
+  align-items: center;
+  gap:         10px;
+}
+
+.username { font-size: 14px; font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+
+.navAvatarLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  padding: 3px 8px 3px 3px;
+  border-radius: 999px;
+  transition: background 0.15s;
+}
+.navAvatarLink:hover { background: var(--bg-hover); }
+.navAvatarLink:hover .username { color: var(--text-primary); }
+
+.navAvatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.navAvatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.loginBtn  { font-size: 13px; padding: 7px 16px; white-space: nowrap; }
+.logoutBtn { font-size: 13px; padding: 6px 14px; white-space: nowrap; }
+
+/* ── Hamburger — hidden on desktop ──────────────────────────────────────── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.hamburger span {
+  display: block;
+  height: 2px;
+  width: 22px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform .2s, opacity .2s;
+}
+.hamburgerOpen span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburgerOpen span:nth-child(2) { opacity: 0; }
+.hamburgerOpen span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Mobile drawer ───────────────────────────────────────────────────────── */
+.backdrop {
+  position: fixed; inset: 0;
+  top: var(--nav-h);
+  background: rgba(0,0,0,.5);
+  z-index: 99;
+}
+
+.drawer {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0; right: 0;
+  background: var(--bg-surface);
+  border-bottom: var(--border);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 2px;
+  max-height: calc(100vh - var(--nav-h));
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.drawer .link {
+  padding: 12px 14px;
+  font-size: 15px;
+  border-radius: var(--radius);
+}
+
+.drawerDivider {
+  height: 1px;
+  background: rgba(255,255,255,.06);
+  margin: 8px 4px;
+}
+
+.drawerUser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 8px 14px;
+}
+.drawerUser strong { color: var(--text-primary); }
+
+.drawerBtn {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 8px;
+  padding: 11px;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .links, .auth { display: none; }
+  .hamburger    { display: flex; }
+  .inner        { padding: 0 16px; gap: 12px; }
+  .logo         { font-size: 22px; }
+}

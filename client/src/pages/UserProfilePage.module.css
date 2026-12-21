@@ -1,0 +1,200 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 90px;
+}
+
+.status {
+  text-align: center;
+  color: var(--text-muted);
+  margin: 60px 0 20px;
+}
+
+.grid { margin-bottom: 44px; }
+
+.gridTitle {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+  padding-top: 18px;
+  border-top: var(--border);
+}
+
+.comicGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 22px;
+}
+
+.comicTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--med) var(--ease), box-shadow var(--med) var(--ease), border-color var(--med) var(--ease);
+}
+
+.comicTile:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(255,255,255,0.14);
+}
+
+.cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  filter: contrast(1.06) saturate(1.04);
+  transition: transform 0.55s var(--ease);
+}
+.comicTile:hover .cover { transform: scale(1.06); }
+
+.coverPlaceholder {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: var(--bg-hover);
+}
+
+.comicMeta {
+  padding: 13px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.comicTitle {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.comicViews {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.draftTile { opacity: 0.85; }
+
+.draftBadge {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-grad);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(230,57,70,0.35);
+}
+
+@media (max-width: 480px) {
+  .comicGrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+  .gridTitle { font-size: 17px; }
+}
+
+/* ── Followers / Following modal ─────────────────────────────────────────── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 6, 7, 0.72);
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 20px;
+  animation: fadeIn var(--fast) var(--ease-out) both;
+}
+
+.modal {
+  background: var(--glass-elevated);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 380px;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  animation: riseIn var(--med) var(--ease) both;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: var(--border);
+  flex-shrink: 0;
+}
+.modalHeader h3 { font-family: var(--font-display); font-size: 17px; color: var(--text-primary); }
+
+.modalClose {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: color var(--fast) var(--ease-out), background var(--fast) var(--ease-out);
+}
+.modalClose:hover { color: var(--text-primary); background: var(--bg-hover); }
+
+.modalBody {
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.listRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: background var(--fast) var(--ease-out);
+}
+.listRow:hover { background: var(--bg-hover); }
+
+.listAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--accent-grad);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.listAvatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.listInfo { display: flex; flex-direction: column; min-width: 0; }
+.listName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.listRole { font-size: 11px; color: var(--text-muted); text-transform: capitalize; }

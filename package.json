@@ -1,0 +1,20 @@
+{
+  "name": "rawink",
+  "version": "3.0.0",
+  "private": true,
+  "description": "RawInk — comic reading, publishing and community platform",
+  "engines": { "node": ">=20.19.0" },
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "node server/index.js",
+    "db:migrate": "node database/migrate.js",
+    "db:status": "node database/migrate.js --status",
+    "db:setup": "node database/migrate.js --create-db",
+    "test": "node server/tests/api.test.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

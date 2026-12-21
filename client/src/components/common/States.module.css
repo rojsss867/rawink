@@ -1,0 +1,11 @@
+.skel { background: linear-gradient(90deg, #17171a 25%, #202024 37%, #17171a 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; }
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; }
+.loader { min-height: 40vh; display: grid; place-items: center; }
+.spinner { width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgba(255,255,255,.1); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty { text-align: center; padding: 56px 20px; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.empty svg { color: var(--text-muted); }
+.empty h3 { color: var(--text-primary); font-family: var(--font-display); font-size: 18px; }
+.empty p { max-width: 360px; font-size: 14px; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .skel, .spinner { animation: none; } }
